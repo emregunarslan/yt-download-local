@@ -227,6 +227,16 @@ class Api:
         return self._app.open_folder()
 
 
+class BrowserApi:
+    """Only the click callback is exposed to the embedded YouTube page."""
+
+    def __init__(self, api: Api) -> None:
+        self._api = api
+
+    def video_clicked(self, url: str) -> bool:
+        return self._api.video_clicked(url)
+
+
 class App:
     def __init__(self) -> None:
         self.settings = load_settings()
@@ -236,6 +246,7 @@ class App:
         self._shutdown = False
 
         self.api = Api(self)
+        self.browser_api = BrowserApi(self.api)
         self.window = webview.create_window(
             MAIN_TITLE,
             str(UI_INDEX),
@@ -320,7 +331,7 @@ class App:
         window = webview.create_window(
             BROWSER_TITLE,
             html=LOADING_HTML,
-            js_api=self.api,
+            js_api=self.browser_api,
             width=1180,
             height=820,
             min_size=(760, 560),
