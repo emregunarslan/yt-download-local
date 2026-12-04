@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lil yt downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">▶</div>
+    <div>
+      <h1>lil yt downloader</h1>
+      <p class="sub">yt-dlp + ffmpeg · runs entirely on this PC</p>
+    </div>
+  </header>
+
+  <section class="search-row">
+    <input id="searchInput" type="text" spellcheck="false" autocomplete="off"
+           placeholder="Search YouTube or paste a video link…">
+    <button id="searchBtn" class="primary" type="button" disabled>Search</button>
+  </section>
+  <p id="hint" class="hint">Search, click a video in the YouTube window, and it downloads here.</p>
+
+  <section class="panel settings">
+    <div class="row">
+      <span class="row-label">Format</span>
+      <div id="formatGroup" class="segmented" role="group" aria-label="Output format">
+        <button type="button" data-format="mp4" class="active">MP4</button>
+        <button type="button" data-format="mp3">MP3</button>
+      </div>
+    </div>
+    <div class="row" id="qualityRow">
+      <span class="row-label">Quality</span>
+      <select id="qualitySelect" aria-label="Video quality">
+        <option value="best">Best available</option>
+        <option value="2160">2160p (4K)</option>
+        <option value="1440">1440p (2K)</option>
+        <option value="1080">1080p (Full HD)</option>
+        <option value="720">720p (HD)</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+      </select>
+    </div>
+    <div class="row">
+      <span class="row-label">Save to</span>
+      <div class="folder">
+        <span id="folderPath" class="folder-path">Downloads</span>
+        <button id="chooseFolderBtn" type="button" class="ghost small">Change…</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="videoCard" class="panel video hidden">
+    <div class="thumb">
+      <img id="thumb" alt="">
+      <div id="thumbFallback" class="thumb-fallback hidden">▶</div>
+      <span id="duration" class="duration hidden"></span>
+    </div>
+    <div class="video-meta">
+      <h2 id="videoTitle"></h2>
+      <p id="videoUploader" class="muted"></p>
+      <p id="available" class="available"></p>
+    </div>
+  </section>
+
+  <section id="progressCard" class="panel progress hidden">
+    <div class="progress-top">
+      <span id="statusText">Waiting…</span>
+      <span id="percentText" class="percent"></span>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="progress-bottom">
+      <span id="speedText"></span>
+      <span id="etaText"></span>
+      <button id="cancelBtn" type="button" class="ghost small danger hidden">Cancel</button>
+    </div>
+  </section>
+
+  <p id="errorText" class="error hidden" role="alert"></p>
+
+  <footer>
+    <span id="engineInfo" class="engine"></span>
+    <button id="openFolderBtn" type="button" class="ghost small hidden">Open folder</button>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
