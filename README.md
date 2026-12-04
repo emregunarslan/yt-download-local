@@ -43,3 +43,6 @@ Double-click `run.bat`, or start it from a terminal (useful for seeing errors):
 - yt-dlp occasionally needs updating when YouTube changes things:
   `.venv\Scripts\python -m pip install -U yt-dlp`
 - Downloads are named `<video title> [<video id>].<ext>` by yt-dlp.
+
+## Notice
+- The project was developed with AI assistance using DeepSeek 4.1 Flash in FreeBuff
