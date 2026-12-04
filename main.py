@@ -1,4 +1,4 @@
-"""lil yt downloader - local YouTube search-and-download GUI."""
+"""yt-download-local - local YouTube search-and-download GUI."""
 
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ UI_INDEX = APP_DIR / "ui" / "index.html"
 CONFIG_PATH = APP_DIR / "config.json"
 STORAGE_DIR = APP_DIR / ".webview"
 
-MAIN_TITLE = "lil yt downloader"
-BROWSER_TITLE = "Pick a video - YouTube"
+MAIN_TITLE = "yt-download-local"
+BROWSER_TITLE = "Pick a video - yt-download-local"
 
 DEFAULT_SETTINGS: dict[str, str] = {
     "format": "mp4",
@@ -58,8 +58,8 @@ LOADING_HTML = """<!doctype html>
 
 HOOK_JS = r"""
 (function () {
-  if (window.__lilYtHook) return;
-  window.__lilYtHook = true;
+  if (window.__ytDownloadLocalHook) return;
+  window.__ytDownloadLocalHook = true;
 
   var VIDEO_URLS = [
     /^https?:\/\/(www\.|m\.)?youtube\.com\/watch\?/i,
@@ -99,9 +99,9 @@ HOOK_JS = r"""
     }
   }, true);
 
-  if (!document.getElementById("lil-yt-banner")) {
+  if (!document.getElementById("yt-download-local-banner")) {
     var banner = document.createElement("div");
-    banner.id = "lil-yt-banner";
+    banner.id = "yt-download-local-banner";
     banner.textContent = "Click a video to download it";
     banner.style.cssText = [
       "position:fixed",
@@ -112,9 +112,7 @@ HOOK_JS = r"""
       "color:#fff",
       "font:600 13px/1 'Segoe UI',system-ui,sans-serif",
       "padding:10px 14px",
-      "border-radius:999px",
-      "pointer-events:none",
-      "box-shadow:0 6px 24px rgba(0,0,0,.4)"
+      "pointer-events:none"
     ].join(";");
     document.documentElement.appendChild(banner);
   }

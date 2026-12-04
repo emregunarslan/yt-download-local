@@ -50,32 +50,49 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderEngineInfo(info.engines || {});
     ui.searchBtn.disabled = false;
   } catch (err) {
-    showError("Could not start the app backend: " + errText(err));
+    showError("Could not start yt-download-local: " + errText(err));
   }
   ui.searchInput.focus();
 });
 
-function apiReady() {
-  return new Promise((resolve) => {
-    const bridge = () => window.pywebview && window.pywebview.api;
-    if (bridge()) {
-      resolve(bridge());
-      return;
-    }
-    const timer = setInterval(() => {
-      if (bridge()) {
+function apiReady(timeoutMs = 10000) {
+  return new Promise((resolve, reject) => {
+    const startedAt = Date.now();
+    let timer = null;
+
+    const findApi = () => {
+      const bridge = window.pywebview && window.pywebview.api;
+      return bridge && typeof bridge.get_state === "function" ? bridge : null;
+    };
+
+    const stopPolling = () => {
+      if (timer !== null) {
         clearInterval(timer);
-        resolve(bridge());
+        timer = null;
       }
-    }, 50);
-    window.addEventListener(
-      "pywebviewready",
-      () => {
-        clearInterval(timer);
-        if (bridge()) resolve(bridge());
-      },
-      { once: true }
-    );
+    };
+
+    const check = () => {
+      const ready = findApi();
+      if (ready) {
+        stopPolling();
+        resolve(ready);
+        return true;
+      }
+      if (Date.now() - startedAt >= timeoutMs) {
+        stopPolling();
+        reject(
+          new Error(
+            "The app backend did not finish loading. Close and reopen yt-download-local."
+          )
+        );
+        return true;
+      }
+      return false;
+    };
+
+    if (check()) return;
+    timer = setInterval(check, 50);
   });
 }
 

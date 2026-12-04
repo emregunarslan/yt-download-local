@@ -1,4 +1,4 @@
-"""Download engine for lil yt downloader.
+"""Download engine for yt-download-local.
 
 Wraps yt-dlp + ffmpeg: metadata lookup, quality selection with a graceful
 fallback to the best available stream, MP4 merging and MP3 extraction.

@@ -1,4 +1,4 @@
-# lil yt downloader
+# yt-download-local
 
 A small, fully local GUI around yt-dlp and ffmpeg. Search YouTube inside the
 app, click a video, and it downloads to your folder as MP4 or MP3.

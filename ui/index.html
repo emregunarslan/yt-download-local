@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>lil yt downloader</title>
+  <title>yt-download-local</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header>
     <div class="logo" aria-hidden="true">▶</div>
     <div>
-      <h1>lil yt downloader</h1>
+      <h1>yt-download-local</h1>
       <p class="sub">yt-dlp + ffmpeg · runs entirely on this PC</p>
     </div>
   </header>
@@ -33,15 +33,17 @@
     </div>
     <div class="row" id="qualityRow">
       <span class="row-label">Quality</span>
-      <select id="qualitySelect" aria-label="Video quality">
-        <option value="best">Best available</option>
-        <option value="2160">2160p (4K)</option>
-        <option value="1440">1440p (2K)</option>
-        <option value="1080">1080p (Full HD)</option>
-        <option value="720">720p (HD)</option>
-        <option value="480">480p</option>
-        <option value="360">360p</option>
-      </select>
+      <div class="select-wrap">
+        <select id="qualitySelect" aria-label="Video quality">
+          <option value="best">Best available</option>
+          <option value="2160">2160p (4K)</option>
+          <option value="1440">1440p (2K)</option>
+          <option value="1080">1080p (Full HD)</option>
+          <option value="720">720p (HD)</option>
+          <option value="480">480p</option>
+          <option value="360">360p</option>
+        </select>
+      </div>
     </div>
     <div class="row">
       <span class="row-label">Save to</span>
@@ -81,8 +83,11 @@
   <p id="errorText" class="error hidden" role="alert"></p>
 
   <footer>
-    <span id="engineInfo" class="engine"></span>
-    <button id="openFolderBtn" type="button" class="ghost small hidden">Open folder</button>
+    <div class="footer-row">
+      <span id="engineInfo" class="engine"></span>
+      <button id="openFolderBtn" type="button" class="ghost small hidden">Open folder</button>
+    </div>
+    <p class="credit">by Emre Gunarslan</p>
   </footer>
 </main>
 <script src="app.js"></script>
